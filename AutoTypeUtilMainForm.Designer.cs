@@ -41,9 +41,10 @@
             // 
             // AutoType_Button
             // 
-            AutoType_Button.Location = new Point(220, 30);
+            AutoType_Button.Location = new Point(409, 64);
+            AutoType_Button.Margin = new Padding(6, 6, 6, 6);
             AutoType_Button.Name = "AutoType_Button";
-            AutoType_Button.Size = new Size(75, 23);
+            AutoType_Button.Size = new Size(139, 49);
             AutoType_Button.TabIndex = 1;
             AutoType_Button.Text = "AutoType";
             AutoType_Button.UseVisualStyleBackColor = true;
@@ -52,9 +53,10 @@
             // AutoType_HideTextCheckBox
             // 
             AutoType_HideTextCheckBox.AutoSize = true;
-            AutoType_HideTextCheckBox.Location = new Point(24, 80);
+            AutoType_HideTextCheckBox.Location = new Point(45, 171);
+            AutoType_HideTextCheckBox.Margin = new Padding(6, 6, 6, 6);
             AutoType_HideTextCheckBox.Name = "AutoType_HideTextCheckBox";
-            AutoType_HideTextCheckBox.Size = new Size(75, 19);
+            AutoType_HideTextCheckBox.Size = new Size(146, 36);
             AutoType_HideTextCheckBox.TabIndex = 2;
             AutoType_HideTextCheckBox.Text = "Hide Text";
             AutoType_HideTextCheckBox.UseVisualStyleBackColor = true;
@@ -62,29 +64,32 @@
             // 
             // AutoType_TextBox
             // 
-            AutoType_TextBox.Location = new Point(24, 30);
+            AutoType_TextBox.Location = new Point(45, 64);
+            AutoType_TextBox.Margin = new Padding(6, 6, 6, 6);
             AutoType_TextBox.Multiline = true;
             AutoType_TextBox.Name = "AutoType_TextBox";
             AutoType_TextBox.PasswordChar = '*';
             AutoType_TextBox.PlaceholderText = "<Enter Text Here>";
-            AutoType_TextBox.Size = new Size(190, 23);
+            AutoType_TextBox.Size = new Size(349, 45);
             AutoType_TextBox.TabIndex = 0;
             AutoType_TextBox.UseSystemPasswordChar = true;
             // 
             // AutoTypeUtil_DelayBox
             // 
-            AutoTypeUtil_DelayBox.Location = new Point(24, 120);
+            AutoTypeUtil_DelayBox.Location = new Point(45, 256);
+            AutoTypeUtil_DelayBox.Margin = new Padding(6, 6, 6, 6);
             AutoTypeUtil_DelayBox.Name = "AutoTypeUtil_DelayBox";
             AutoTypeUtil_DelayBox.PlaceholderText = "1000";
-            AutoTypeUtil_DelayBox.Size = new Size(100, 23);
+            AutoTypeUtil_DelayBox.Size = new Size(182, 39);
             AutoTypeUtil_DelayBox.TabIndex = 4;
             // 
             // AutoType_DelayLabel
             // 
             AutoType_DelayLabel.AutoSize = true;
-            AutoType_DelayLabel.Location = new Point(24, 100);
+            AutoType_DelayLabel.Location = new Point(45, 213);
+            AutoType_DelayLabel.Margin = new Padding(6, 0, 6, 0);
             AutoType_DelayLabel.Name = "AutoType_DelayLabel";
-            AutoType_DelayLabel.Size = new Size(66, 15);
+            AutoType_DelayLabel.Size = new Size(131, 32);
             AutoType_DelayLabel.TabIndex = 4;
             AutoType_DelayLabel.Text = "Delay (ms):";
             // 
@@ -92,9 +97,10 @@
             // 
             AutoTypeUtil_SaveButton.BackgroundImage = Properties.Resources.SaveIcon_Orig;
             AutoTypeUtil_SaveButton.BackgroundImageLayout = ImageLayout.Stretch;
-            AutoTypeUtil_SaveButton.Location = new Point(265, 125);
+            AutoTypeUtil_SaveButton.Location = new Point(492, 227);
+            AutoTypeUtil_SaveButton.Margin = new Padding(6, 6, 6, 6);
             AutoTypeUtil_SaveButton.Name = "AutoTypeUtil_SaveButton";
-            AutoTypeUtil_SaveButton.Size = new Size(30, 30);
+            AutoTypeUtil_SaveButton.Size = new Size(56, 64);
             AutoTypeUtil_SaveButton.TabIndex = 5;
             AutoTypeUtil_SaveButton.UseVisualStyleBackColor = true;
             AutoTypeUtil_SaveButton.Click += AutoTypeUtil_SaveButton_Click;
@@ -102,20 +108,21 @@
             // AutoTypeUtil_SaveLabel
             // 
             AutoTypeUtil_SaveLabel.AutoSize = true;
-            AutoTypeUtil_SaveLabel.Location = new Point(70, 146);
+            AutoTypeUtil_SaveLabel.Location = new Point(186, 303);
+            AutoTypeUtil_SaveLabel.Margin = new Padding(6, 0, 6, 0);
             AutoTypeUtil_SaveLabel.Name = "AutoTypeUtil_SaveLabel";
-            AutoTypeUtil_SaveLabel.Size = new Size(80, 15);
+            AutoTypeUtil_SaveLabel.Size = new Size(164, 32);
             AutoTypeUtil_SaveLabel.TabIndex = 6;
             AutoTypeUtil_SaveLabel.Text = "Not Saved Yet";
-            AutoTypeUtil_SaveLabel.TextAlign = ContentAlignment.MiddleRight;
+            AutoTypeUtil_SaveLabel.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // AutoType_PasteClipboardCheckBox
             // 
             AutoType_PasteClipboardCheckBox.AutoSize = true;
-            AutoType_PasteClipboardCheckBox.Location = new Point(111, 80);
-            AutoType_PasteClipboardCheckBox.Margin = new Padding(3, 2, 3, 2);
+            AutoType_PasteClipboardCheckBox.Location = new Point(206, 171);
+            AutoType_PasteClipboardCheckBox.Margin = new Padding(6, 4, 6, 4);
             AutoType_PasteClipboardCheckBox.Name = "AutoType_PasteClipboardCheckBox";
-            AutoType_PasteClipboardCheckBox.Size = new Size(109, 19);
+            AutoType_PasteClipboardCheckBox.Size = new Size(211, 36);
             AutoType_PasteClipboardCheckBox.TabIndex = 3;
             AutoType_PasteClipboardCheckBox.Text = "Paste Clipboard";
             AutoType_PasteClipboardCheckBox.UseVisualStyleBackColor = true;
@@ -123,9 +130,9 @@
             // 
             // AutoTypeUtilMain
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(304, 161);
+            ClientSize = new Size(546, 295);
             Controls.Add(AutoType_PasteClipboardCheckBox);
             Controls.Add(AutoTypeUtil_SaveLabel);
             Controls.Add(AutoTypeUtil_SaveButton);
@@ -136,9 +143,10 @@
             Controls.Add(AutoType_Button);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(6, 6, 6, 6);
             MaximizeBox = false;
-            MaximumSize = new Size(320, 200);
-            MinimumSize = new Size(320, 200);
+            MaximumSize = new Size(572, 366);
+            MinimumSize = new Size(572, 366);
             Name = "AutoTypeUtilMain";
             SizeGripStyle = SizeGripStyle.Hide;
             Text = "AutoTypeUtil";
