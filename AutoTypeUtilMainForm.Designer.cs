@@ -37,6 +37,7 @@
             AutoTypeUtil_SaveButton = new Button();
             AutoTypeUtil_SaveLabel = new Label();
             AutoType_PasteClipboardCheckBox = new CheckBox();
+            AutoType_ThemeComboBox = new ComboBox(); // theme picker
             SuspendLayout();
             // 
             // AutoType_Button
@@ -127,6 +128,15 @@
             AutoType_PasteClipboardCheckBox.Text = "Paste Clipboard";
             AutoType_PasteClipboardCheckBox.UseVisualStyleBackColor = true;
             AutoType_PasteClipboardCheckBox.CheckedChanged += AutoType_PasteClipboardCheckBox_CheckedChanged;
+            //
+            // AutoType_ThemeComboBox
+            //
+            AutoType_ThemeComboBox.DropDownStyle = ComboBoxStyle.DropDownList; // prevents text input, list only
+            AutoType_ThemeComboBox.Items.AddRange(new object[] { "System", "Light", "Dark" });
+            AutoType_ThemeComboBox.Location = new Point(135,120); //between the delay box and the save button
+            AutoType_ThemeComboBox.Name = "AutoType_ThemeComboBox";
+            AutoType_ThemeComboBox.Size = new Size(110, 23);
+            AutoType_ThemeComboBox.TabIndex = 6;
             // 
             // AutoTypeUtilMain
             // 
@@ -136,6 +146,7 @@
             Controls.Add(AutoType_PasteClipboardCheckBox);
             Controls.Add(AutoTypeUtil_SaveLabel);
             Controls.Add(AutoTypeUtil_SaveButton);
+            Controls.Add(AutoType_ThemeComboBox); // theme picker
             Controls.Add(AutoType_DelayLabel);
             Controls.Add(AutoTypeUtil_DelayBox);
             Controls.Add(AutoType_TextBox);
@@ -165,5 +176,6 @@
         private Button AutoTypeUtil_SaveButton;
         private Label AutoTypeUtil_SaveLabel;
         private CheckBox AutoType_PasteClipboardCheckBox;
+        private ComboBox AutoType_ThemeComboBox; // theme picker
     }
 }

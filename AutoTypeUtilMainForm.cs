@@ -10,6 +10,13 @@ namespace AutoTypeUtil2
         public AutoTypeUtilMain()
         {
             InitializeComponent();
+            // Dark mode doesn't draw BackgroudImage, shows as an img.
+            if (Application.IsDarkModeEnabled)
+            {
+                AutoTypeUtil_SaveButton.BackgroundImage = null;
+                AutoTypeUtil_SaveButton.Image = new Bitmap(Properties.Resources.SaveIcon_Orig, new Size(22, 22));
+                AutoTypeUtil_SaveButton.ImageAlign = ContentAlignment.MiddleCenter;
+            }
             // register the event that is fired after the key press.
             hook.KeyPressed +=
                 new EventHandler<KeyPressedEventArgs>(hook_KeyPressed);
@@ -28,6 +35,7 @@ namespace AutoTypeUtil2
 
             AutoTypeUtil_DelayBox.Text = $"{Properties.Settings.Default.DelayMilliseconds}";
             AutoType_HideTextCheckBox.Checked = Properties.Settings.Default.HiddenText;
+            AutoType_ThemeComboBox.SelectedItem = Properties.Settings.Default.ColorMode; // Displays saved theme
             }
         private void hook_KeyPressed(object sender, KeyPressedEventArgs e)
         {
@@ -61,6 +69,7 @@ namespace AutoTypeUtil2
             }
 // AutoType_PasteClipboardCheckBox.CheckState = Properties.Settings.Default.PasteFromClipboard ? CheckState.Checked : CheckState.Unchecked;
             Properties.Settings.Default.PasteFromClipboard = AutoType_PasteClipboardCheckBox.CheckState == CheckState.Checked ? true : false;
+            Properties.Settings.Default.ColorMode = AutoType_ThemeComboBox.SelectedItem?.ToString() ?? "System"; // Save theme; applies on next launch
             Properties.Settings.Default.Save();
             System.DateTime nowTimeStamp = System.DateTime.Now;
             System.Diagnostics.Debug.WriteLine($"Saved Defaults... [{nowTimeStamp.ToString()}]");
