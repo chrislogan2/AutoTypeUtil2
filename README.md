@@ -15,9 +15,10 @@ Features:
 * Hide text box for sensitive entries.
 * Ability to register global hotkey to be "summoned" from background while running. (CTRL+ALT+SPACE by default, but can be set in the preferences file)
 * Save/Load preferences.
-
+* Dark Mode!
+* .NET 10 targeting
 Please create an issue/PR/FR if you come across any bugs, have any ideas for features, etc.
 Limitation(s):
 * text length in text box is only 32767 chars presently, if you're pasting from the clipboard this limitation won't apply.
-* no dark mode :(
+* ~no dark mode :(~ Added in 0.1.26.0)
 * No hotkey registration to initiate auto type ?

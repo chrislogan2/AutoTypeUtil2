@@ -1,7 +1,7 @@
 Reference: https://learn.microsoft.com/en-us/visualstudio/ide/reference/pre-build-event-post-build-event-command-line-dialog-box#macros 
 ConfigurationName: Release 
-OutDir: bin\Release\net9.0-windows7.0\ 
-DevEnvDir: E:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\ 
+OutDir: bin\Release\net10.0-windows\ 
+DevEnvDir: C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\ 
 PlatformName: AnyCPU 
 ProjectDir: E:\Projects\AutotypeUtil2\ 
 ProjectPath: E:\Projects\AutotypeUtil2\AutoTypeUtil2.csproj 
@@ -13,8 +13,8 @@ SolutionPath: E:\Projects\AutotypeUtil2\AutoTypeUtil2.sln
 SolutionName: AutoTypeUtil2 
 SolutionFileName: AutoTypeUtil2.sln 
 SolutionExt: .sln 
-TargetDir: E:\Projects\AutotypeUtil2\bin\Release\net9.0-windows7.0\ 
-TargetPath: E:\Projects\AutotypeUtil2\bin\Release\net9.0-windows7.0\AutoTypeUtil2.dll 
+TargetDir: E:\Projects\AutotypeUtil2\bin\Release\net10.0-windows\ 
+TargetPath: E:\Projects\AutotypeUtil2\bin\Release\net10.0-windows\AutoTypeUtil2.dll 
 TargetName: AutoTypeUtil2 
 TargetFileName: AutoTypeUtil2.dll 
 TargetExt: .dll 

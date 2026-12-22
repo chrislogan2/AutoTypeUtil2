@@ -36,7 +36,7 @@ namespace AutoTypeUtil2
             AutoTypeUtil_DelayBox.Text = $"{Properties.Settings.Default.DelayMilliseconds}";
             AutoType_HideTextCheckBox.Checked = Properties.Settings.Default.HiddenText;
             AutoType_ThemeComboBox.SelectedItem = Properties.Settings.Default.ColorMode; // Displays saved theme
-            }
+        }
         private void hook_KeyPressed(object sender, KeyPressedEventArgs e)
         {
             // https://stackoverflow.com/questions/5282588/how-can-i-bring-my-application-window-to-the-front
@@ -48,7 +48,7 @@ namespace AutoTypeUtil2
         private void MainWindow_OnClosing(System.Object sender, System.EventArgs e)
         {
             //Properties.Settings.Default.DelayMilliseconds = 1000;
-          //  Properties.Settings.Default.Save();
+            //  Properties.Settings.Default.Save();
             Application.Exit();
         }
         private async void AutoTypeUtil_SaveButton_Click(System.Object sender, System.EventArgs e)
@@ -63,11 +63,12 @@ namespace AutoTypeUtil2
             if (success)
             {
                 Properties.Settings.Default.DelayMilliseconds = delaynumber;
-            } else
+            }
+            else
             {
                 System.Diagnostics.Debug.WriteLine($"Couldn't parse delay, not saving");
             }
-// AutoType_PasteClipboardCheckBox.CheckState = Properties.Settings.Default.PasteFromClipboard ? CheckState.Checked : CheckState.Unchecked;
+            // AutoType_PasteClipboardCheckBox.CheckState = Properties.Settings.Default.PasteFromClipboard ? CheckState.Checked : CheckState.Unchecked;
             Properties.Settings.Default.PasteFromClipboard = AutoType_PasteClipboardCheckBox.CheckState == CheckState.Checked ? true : false;
             Properties.Settings.Default.ColorMode = AutoType_ThemeComboBox.SelectedItem?.ToString() ?? "System"; // Save theme; applies on next launch
             Properties.Settings.Default.Save();
@@ -119,7 +120,7 @@ namespace AutoTypeUtil2
 
                 }
             }
-            if(toType == String.Empty)
+            if (toType == String.Empty)
             {
                 System.Diagnostics.Debug.WriteLine($"Returning, Clipboard or textbox is empty.");
                 return;
@@ -131,8 +132,8 @@ namespace AutoTypeUtil2
             AutoTypeUtil2.Util.SendTextSpecialChars(toType);
             //  SendKeys.Send("%{Tab}");
         }
-       
-        private void  AutoType_PasteClipboardCheckBox_CheckedChanged(System.Object sender, System.EventArgs e)
+
+        private void AutoType_PasteClipboardCheckBox_CheckedChanged(System.Object sender, System.EventArgs e)
         {
             System.Diagnostics.Debug.WriteLine($"Change Type From Clipboard state");
             if (AutoType_PasteClipboardCheckBox.Checked)
@@ -170,6 +171,16 @@ namespace AutoTypeUtil2
                 System.Diagnostics.Debug.WriteLine($"Show Text");
                 AutoType_TextBox.UseSystemPasswordChar = true;
             }
+        }
+
+        private void AutoType_TextBox_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void AutoTypeUtilMain_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
