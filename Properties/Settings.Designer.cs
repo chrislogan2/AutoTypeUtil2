@@ -82,5 +82,17 @@ namespace AutoTypeUtil2.Properties {
                 this["PasteFromClipboard"] = value;
             }
         }
+        // Saved theme preference, read at startup Program.cs
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("System")]
+        public string ColorMode {
+            get {
+                return ((string)(this["ColorMode"]));
+            }
+            set {
+                this["ColorMode"] = value;
+            }
+        }
     }
 }

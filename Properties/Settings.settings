@@ -17,5 +17,9 @@
     <Setting Name="PasteFromClipboard" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
+    <!-- Theme preferences: System, Light, Dark -->
+    <Setting Name="ColorMode" Type="System.String" Scope="User">
+      <Value Profile="(Default)">System</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

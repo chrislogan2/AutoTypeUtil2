@@ -19,41 +19,26 @@ namespace AutoTypeUtil2
             string txt = Regex.Replace(blockText, regexSendKeysPattern, regexSendKeysOutput);
             SendKeys.Send(txt);
         }
+        // Fade in is now theme aware
         internal static async void FadeInLabel(System.Windows.Forms.Label o, int interval = 80)
         {
-            //Object is not fully invisible. Fade it in
             o.Show();
-            o.ForeColor = System.Drawing.Color.White;
-            await Task.Delay(interval);
-            o.ForeColor = System.Drawing.Color.WhiteSmoke;
-            await Task.Delay(interval);
-            o.ForeColor = System.Drawing.Color.Gray;
-            await Task.Delay(interval);
-            o.ForeColor = System.Drawing.Color.DarkGray;
-            await Task.Delay(interval);
-            o.ForeColor = System.Drawing.Color.Black;
-            await Task.Delay(interval);
-
+            // Uses parent background and fails back to system color
+            await Fade(o, o.Parent?.BackColor ?? SystemColors.Control, SystemColors.ControlText, interval);
         }
-
+        // Fade out, text color to bg color, then hides
         internal static async void FadeOutLabel(System.Windows.Forms.Label o, int interval = 80)
         {
-            //Object is fully visible. Fade it out
-
-            o.ForeColor = System.Drawing.Color.Black;
-            await Task.Delay(interval);
-            o.ForeColor = System.Drawing.Color.DarkGray;
-            await Task.Delay(interval);
-            o.ForeColor = System.Drawing.Color.Gray;
-            await Task.Delay(interval);
-            o.ForeColor = System.Drawing.Color.WhiteSmoke;
-            await Task.Delay(interval);
-            o.ForeColor = System.Drawing.Color.White;
-            await Task.Delay(interval);
-
+            await Fade(o, SystemColors.ControlText, o.Parent?.BackColor ?? SystemColors.Control, interval);
             o.Hide();
-
-
         }
+        // Shared fade, replaces hard coded values
+        private static async Task Fade(System.Windows.Forms.Label o, Color from, Color to, int interval)
+        {
+            for (int i = 0; i <= 4; i++) { o.ForeColor = Blend(from, to, i / 4.0); await Task.Delay(interval); }
+        }
+        // Blends colors
+        private static Color Blend(Color a, Color b, double t) => Color.FromArgb(
+            (int)(a.R + (b.R - a.R) * t), (int)(a.G + (b.G - a.G) * t), (int)(a.B + (b.B - a.B) * t));
     }
 }
